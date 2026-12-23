@@ -1,12 +1,21 @@
 # Claude Usage Widget
 
-A minimal macOS desktop/Notification Center widget that shows your claude.ai
-**subscription** usage — the rolling 5-hour session window and the 7-day
-(all models / Opus) windows — right on your desktop.
+A native macOS menu bar app and desktop widget that shows how much of your Claude.ai plan you have used: the rolling 5-hour session window and the 7-day windows.
 
-Built with SwiftUI + WidgetKit, targeting macOS 14 (Sonoma) and later.
+Built with SwiftUI and WidgetKit for macOS 14 and later.
 
-> **Unofficial project.** This is an independent app and is not affiliated with, endorsed by, or sponsored by Anthropic. "Claude" is a trademark of Anthropic.
+> **Unofficial project.** Not affiliated with, endorsed by, or sponsored by Anthropic. "Claude" is a trademark of Anthropic. The app reads an undocumented endpoint that can change or stop working at any time.
+
+> **Before you use it:** the app needs your Claude.ai session key, which gives full access to your account. It is stored unencrypted in the app's shared container on your Mac, not in the Keychain, and is sent only to `claude.ai`.
+
+```mermaid
+flowchart LR
+    APP["Menu bar app"] -->|"saves session key"| STORE["App Group storage"]
+    STORE --> WIDGET["Desktop widget"]
+    APP --> API["claude.ai usage endpoint"]
+    WIDGET --> API
+    APP -->|"caches last result"| STORE
+```
 
 ## How it works
 
@@ -82,6 +91,8 @@ xcodegen generate
 - If `sessionKey` expires (you're logged out of claude.ai), just repeat the
   paste-and-save step.
 - Only tested against a single (first) organization on the account.
+- The session key is kept in `UserDefaults`. Moving it to a shared Keychain item is the main planned change.
+- There are no automated tests.
 
 ## License
 
